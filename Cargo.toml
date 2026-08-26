@@ -22,6 +22,7 @@ members = [
     "linkerd/error",
     "linkerd/errno",
     "linkerd/error-respond",
+    "linkerd/ewma",
     "linkerd/exp-backoff",
     "linkerd/http/access-log",
     "linkerd/http/body-eos",
@@ -42,6 +43,7 @@ members = [
     "linkerd/identity",
     "linkerd/idle-cache",
     "linkerd/io",
+    "linkerd/load-biaser",
     "linkerd/meshtls",
     "linkerd/meshtls/verifier",
     "linkerd/metrics",
@@ -105,8 +107,9 @@ drain = { version = "0.2", default-features = false }
 h2 = { version = "0.4" }
 http = { version = "1" }
 http-body = { version = "1" }
+httpdate = { version = "1.0" }
 hyper = { version = "1", default-features = false }
-prometheus-client = { version = "0.23" }
+prometheus-client = { version = "0.24" }
 prost = { version = "0.14" }
 prost-build = { version = "0.14", default-features = false }
 prost-types = { version = "0.14" }
@@ -133,10 +136,22 @@ version = "0.1"
 default-features = false
 features = ["tokio", "tracing"]
 
+[workspace.dependencies.kubert-prometheus-process]
+version = "0.2"
+default-features = false
+git = "https://github.com/linkerd/linkerd-kubert.git"
+tag = "kubert-prometheus-process/v0.2.4"
+
+[workspace.dependencies.kubert-prometheus-tokio]
+version = "0.2"
+default-features = false
+git = "https://github.com/linkerd/linkerd-kubert.git"
+tag = "kubert-prometheus-tokio/v0.2.1"
+
 [workspace.dependencies.linkerd2-proxy-api]
-version = "0.18.0"
+version = "0.20.0"
 
 [workspace.dependencies.rand]
-version = "0.9"
+version = "0.10"
 default-features = false
-features = ["std", "std_rng", "os_rng"]
+features = ["std", "std_rng", "sys_rng"]

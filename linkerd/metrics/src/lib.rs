@@ -66,10 +66,6 @@ pub mod prom {
         *,
     };
 
-    pub trait EncodeLabelSetMut: encoding::EncodeLabelSet {
-        fn encode_label_set(&self, dst: &mut encoding::LabelSetEncoder<'_>) -> std::fmt::Result;
-    }
-
     pub type Report = Arc<Registry>;
 
     impl crate::legacy::FmtMetrics for Report {

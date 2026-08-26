@@ -4,7 +4,6 @@ use linkerd_app_core::{
     metrics::prom::{
         self,
         encoding::{EncodeLabelSet, LabelSetEncoder},
-        EncodeLabelSetMut,
     },
     svc,
 };
@@ -61,19 +60,13 @@ impl ResponseBodyFamilies {
 
 // === impl ResponseBodyDataLabels ===
 
-impl EncodeLabelSetMut for ResponseBodyDataLabels {
-    fn encode_label_set(&self, enc: &mut LabelSetEncoder<'_>) -> std::fmt::Result {
+impl EncodeLabelSet for ResponseBodyDataLabels {
+    fn encode(&self, enc: &mut LabelSetEncoder<'_>) -> std::fmt::Result {
         let Self { route } = self;
 
-        route.encode_label_set(enc)?;
+        route.encode(enc)?;
 
         Ok(())
-    }
-}
-
-impl EncodeLabelSet for ResponseBodyDataLabels {
-    fn encode(&self, mut enc: LabelSetEncoder<'_>) -> std::fmt::Result {
-        self.encode_label_set(&mut enc)
     }
 }
 
